@@ -1,0 +1,63 @@
+resources:
+  jobs:
+    fhir_daily_load:
+      name: fhir_daily_load
+      tasks:
+        - task_key: gold_views
+          depends_on:
+            - task_key: condition
+          notebook_task:
+            notebook_path: /Workspace/Users/vg024241@gmail.com/fhir-lakehouse/notebooks/05_gold_views
+            source: WORKSPACE
+          environment_key: Default
+        - task_key: setup
+          notebook_task:
+            notebook_path: /Workspace/Users/vg024241@gmail.com/fhir-lakehouse/notebooks/01_setup
+            source: WORKSPACE
+        - task_key: patient
+          depends_on:
+            - task_key: setup
+          notebook_task:
+            notebook_path: /Workspace/Users/vg024241@gmail.com/fhir-lakehouse/notebooks/06_run_resource
+            base_parameters:
+              resource: Patient
+            source: WORKSPACE
+          environment_key: Default
+        - task_key: encounter
+          depends_on:
+            - task_key: patient
+          notebook_task:
+            notebook_path: /Workspace/Users/vg024241@gmail.com/fhir-lakehouse/notebooks/06_run_resource
+            base_parameters:
+              resource: Encounter
+            source: WORKSPACE
+          environment_key: Default
+        - task_key: observation
+          depends_on:
+            - task_key: encounter
+          notebook_task:
+            notebook_path: /Workspace/Users/vg024241@gmail.com/fhir-lakehouse/notebooks/06_run_resource
+            base_parameters:
+              resource: Observation
+            source: WORKSPACE
+          environment_key: Default
+        - task_key: condition
+          depends_on:
+            - task_key: observation
+          notebook_task:
+            notebook_path: /Workspace/Users/vg024241@gmail.com/fhir-lakehouse/notebooks/06_run_resource
+            base_parameters:
+              resource: Condition
+            source: WORKSPACE
+          environment_key: Default
+      queue:
+        enabled: true
+      parameters:
+        - name: run_date
+          default: ""
+      environments:
+        - environment_key: Default
+          spec:
+            environment_version: "6"
+      performance_target: PERFORMANCE_OPTIMIZED
+      parent_path: /Workspace/Users/vg024241@gmail.com
