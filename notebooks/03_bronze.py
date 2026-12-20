@@ -1,4 +1,8 @@
 # Databricks notebook source
+# /// script
+# [tool.databricks.environment]
+# environment_version = "6"
+# ///
 # MAGIC %md
 # MAGIC # 03_bronze – BRONZE layer
 # MAGIC Reads the raw JSON pages of one resource/day, explodes the Bundle into one row per FHIR resource

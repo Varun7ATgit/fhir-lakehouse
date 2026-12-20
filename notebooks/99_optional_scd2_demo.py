@@ -1,4 +1,8 @@
 # Databricks notebook source
+# /// script
+# [tool.databricks.environment]
+# environment_version = "6"
+# ///
 # MAGIC %md
 # MAGIC # 99_optional_scd2_demo – prove SCD2 works without waiting days
 # MAGIC 1. Run **action=create** -> a test Patient is added to the public HAPI server (note the id printed).

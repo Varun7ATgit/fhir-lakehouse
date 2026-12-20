@@ -1,4 +1,8 @@
 # Databricks notebook source
+# /// script
+# [tool.databricks.environment]
+# environment_version = "6"
+# ///
 # MAGIC %md
 # MAGIC # 02_raw_ingest – RAW layer
 # MAGIC Calls the FHIR API (with pagination) for one resource and one day (`_lastUpdated` window),

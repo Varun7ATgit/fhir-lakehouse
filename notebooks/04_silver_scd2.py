@@ -1,4 +1,8 @@
 # Databricks notebook source
+# /// script
+# [tool.databricks.environment]
+# environment_version = "6"
+# ///
 # MAGIC %md
 # MAGIC # 04_silver_scd2 – SILVER layer (clean + dedupe + SCD Type 2)
 # MAGIC 1. Read the day's bronze rows, flatten the JSON with the column map in `00_config`.
